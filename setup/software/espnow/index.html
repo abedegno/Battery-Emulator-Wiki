@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -558,6 +558,34 @@
     
   
     Read this first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../inverter/wip/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -4351,7 +4379,7 @@
   <span class="md-ellipsis">
     
   
-    Periodic BMS reset
+    Periodic BMS Power reset
   
 
     
@@ -6801,7 +6829,7 @@ It’s ideal for smart home devices, remote controls, and sensor networks, suppo
 </table>
 <h3 id="combined-battery-aggregate">Combined battery (<code>AGGREGATE</code>)<a class="headerlink" href="#combined-battery-aggregate" title="Permanent link">~</a></h3>
 <p>Sent with <code>battery_id = 0</code> once per second, <strong>only when more than one battery is configured</strong>. With a single pack it would repeat the <code>BATTERY</code> frame verbatim, so it is omitted.</p>
-<p>This frame is what the inverter is actually given. How each value is combined is documented on the <a href="../battery_2x/">Double Battery</a> page — in short, capacities, current, power and lifetime energy add up; SOC follows the emptiest pack, blending towards the fullest above 90 %; state of health follows the weakest; cell voltages and temperatures are the extremes across the packs; and the power limits are the <strong>lowest</strong> any pack allows, not the sum.</p>
+<p>This frame is what the inverter is actually given. How each value is combined is documented on the <a href="../battery_2x/">Double Battery</a> page — in short, capacities, current, power and lifetime energy add up; SOC follows the emptiest pack, blending towards the fullest above 90 %; state of health follows the weakest; cell voltages and temperatures are the extremes across the packs; and the power limits start from the <strong>lowest</strong> any pack allows, the charge limit then raised to what the packs take together (<a href="../battery_2x/#parallel-headroom-tracking">Parallel headroom tracking</a>).</p>
 <p>These are deliberately their own keys rather than a reuse of <code>0x50..0x74</code>, so a receiver that dispatches on key alone cannot mistake one pack's reading for the installation's.</p>
 <table>
 <thead>
@@ -8377,7 +8405,7 @@ It’s ideal for smart home devices, remote controls, and sensor networks, suppo
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "content.action.edit", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       
