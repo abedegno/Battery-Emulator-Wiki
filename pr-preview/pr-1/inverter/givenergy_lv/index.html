@@ -5826,8 +5826,7 @@
   <h1>GivEnergy LV</h1>
 
 <p>GivEnergy's low-voltage (48 V) hybrid inverters talk to their battery over RS485. The battery's BMS answers the inverter's Modbus polls. With this protocol, Battery-Emulator takes the BMS's place, so a third-party LV battery can stand in for a GivEnergy one.</p>
-<!-- TODO(Jon): a photo of the finished installation would go well here. -->
-
+<p><img alt="A GivEnergy Gen 3 hybrid inverter with a Fogstar ECO battery below it. Battery-Emulator is in the grey box on the left" height="607" src="../../images/givenergy-lv-03.jpg" width="500" /></p>
 <h2 id="compatible-inverters">Compatible inverters<a class="headerlink" href="#compatible-inverters" title="Permanent link">~</a></h2>
 <table>
 <thead>
@@ -5876,12 +5875,16 @@
 <h2 id="wiring">Wiring<a class="headerlink" href="#wiring" title="Permanent link">~</a></h2>
 <p><img alt="The minimum wiring: RS485 from the inverter's battery cable to the board, CAN from the board to the battery" src="../../images/givenergy-lv-01.png" /></p>
 <h3 id="inverter-side-rs485">Inverter side: RS485<a class="headerlink" href="#inverter-side-rs485" title="Permanent link">~</a></h3>
-<p>On the Gen 3 hybrid the RS485 shares the inverter's battery plug with the power, so it only comes out through GivEnergy's battery cable. That cable comes in two kinds:</p>
+<p>On the Gen 3 hybrid the RS485 shares the inverter's battery plug with the power, so it only comes out through GivEnergy's battery cable.</p>
+<p><img alt="The plug at the inverter end of GivEnergy's battery cable. It carries the power and the RS485 together" height="302" src="../../images/givenergy-lv-08.jpg" width="400" /></p>
+<p>That cable comes in two kinds:</p>
 <ul>
 <li><strong>Plug-to-lug (GIV-PL):</strong> two lugs and an RJ45 plug at the battery end. The RJ45 carries the RS485. This is the cable you need.</li>
 <li><strong>Plug-to-plug:</strong> the same kind of plug at both ends, for GivEnergy batteries that have a socket. It has no RJ45, and its plug won't fit another maker's battery.</li>
 </ul>
 <p>If yours is plug-to-plug, buy a plug-to-lug cable. Cutting the battery-end plug off would also free the cores, but buying one leaves the original whole, so the GivEnergy battery can go back as it was.</p>
+<p><img alt="A plug-to-lug cable laid out, here with a DC isolator fitted in line. The inverter's plug is on the left, and the two lugs and the thin signal lead are on the right" height="452" src="../../images/givenergy-lv-07.jpg" width="600" /></p>
+<p><img alt="The battery end of that cable: two lugs and the signal lead. On this cable the signal lead ends in two bare cores" height="261" src="../../images/givenergy-lv-09.jpg" width="400" /></p>
 <p>Only two of the RJ45's cores are used:</p>
 <table>
 <thead>
@@ -5905,6 +5908,7 @@
 </tbody>
 </table>
 <p>Count the pins with the clip away from you and the contacts up, 1 to 8 from left to right. The cable has no ground core for the RS485, and the board doesn't need one.</p>
+<p><img alt="The RJ45 plug on the GivEnergy cable, held with the contacts up. Its only two cores go to pins 6 and 7" height="273" src="../../images/givenergy-lv-04.jpg" width="260" /></p>
 <p>The bus runs at 9600 baud, 8N1. At that speed over a few metres the RS485 link doesn't need termination, so leave the board's RS485 120 ohm termination off.</p>
 <p>If the inverter reports no battery and the board's RS485 receive LED flashes but its transmit LED doesn't, A and B are swapped. Swap them; nothing is damaged either way.</p>
 <h3 id="battery-side-can">Battery side: CAN<a class="headerlink" href="#battery-side-can" title="Permanent link">~</a></h3>
